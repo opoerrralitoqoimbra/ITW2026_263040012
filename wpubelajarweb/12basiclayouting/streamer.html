@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <title>IShowSpeed | YouTuber & Streamer</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Inter, arial, sans-serif;
+      background: linear-gradient(135deg, #050505, #1a0507);
+      color: #f5f5f5;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .top-banner {
+      background: linear-gradient(to right, #b91c1c, #ef1b24);
+      color: #ffffff;
+      text-align: center;
+      padding: 12px;
+      font-weight: bold;
+      box-shadow: 0 4px 6px rgb(0 0 0 / 0.3);
+      text-shadow: 1px 1px 2px rgb(0 0 0 / 0.4);
+    }
+
+    .navbar {
+      background-color: #0a0a0a;
+      padding: 15px 50px;
+      border-bottom: 2px solid #7f1d1d;
+      overflow: auto;
+      position: sticky;
+      top: 0;
+      z-index: 9999;
+    }
+
+    .navbar .nav-logo {
+      float: left;
+      color: #ef1b24;
+      font-size: 24px;
+      text-decoration: none;
+      letter-spacing: 1px;
+      font-weight: bold;
+    }
+
+    .navbar .nav-menu {
+      float: right;
+      list-style: none;
+      margin-top: 5px;
+    }
+
+    .navbar .nav-menu li {
+      display: inline-block;
+      margin-left: 25px;
+    }
+
+    .navbar .nav-menu li a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: bold;
+      text-transform: uppercase;
+      position: relative;
+    }
+
+    .navbar .nav-menu li a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      left: 0;
+      bottom: -4px;
+      background-color: #ef1b24;
+      transition: width 0.3s;
+    }
+
+    .navbar .nav-menu li a:hover::after {
+      width: 100%;
+    }
+
+    main {
+      width: 90%;
+      max-width: 1000px;
+      margin: 40px auto;
+    }
+
+    main .bio {
+      background-color: #141414;
+      padding: 35px;
+      border-radius: 16px;
+      margin-bottom: 50px;
+      border: 1px solid #4a1014;
+      box-shadow: 0 10px 30px rgb(0 0 0 / 0.5);
+    }
+
+    main .bio img {
+      float: left;
+      width: 160px;
+      height: 160px;
+      border-radius: 12px;
+      margin-right: 20px;
+      margin-bottom: 5px;
+    }
+
+    main .bio h2 {
+      margin-bottom: 15px;
+      font-size: 32px;
+      background: linear-gradient(to right, #ef1b24, #ff4d4d);
+      background-clip: text;
+      color: transparent;
+    }
+
+    main .bio p {
+      margin-bottom: 15px;
+    }
+
+    main .card-container {
+      margin-bottom: 60px;
+      text-align: center;
+    }
+
+    main .card-container .profile-wrapper {
+      display: inline-block;
+      border: 6px solid white;
+      border-radius: 24px;
+      box-shadow: 0 25px 50px rgb(0 0 0 / 0.5);
+      overflow: hidden;
+      position: relative;
+    }
+
+    main .card-container .profile-wrapper img {
+      width: 100%;
+      display: block;
+      max-width: 600px;
+    }
+
+    main .card-container .profile-wrapper .badge {
+      background-color: #d71920;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 14px;
+      position: absolute;
+      top: 25px;
+      right: 25px;
+      letter-spacing: 1px;
+      box-shadow: 0 4px 10px rgb(0 0 0 / 0.3);
+    }
+
+    main .schedule {
+      background-color: #0b0b0b;
+      padding: 30px;
+      border: 1px dashed #ef1b24;
+      margin-bottom: 60px;
+      border-radius: 12px;
+    }
+
+    :is(.schedule, .gallery) h3 {
+      margin-bottom: 20px;
+      text-align: center;
+      font-size: 24px;
+    }
+
+    main .schedule ul {
+      list-style: none;
+      text-align: center;
+    }
+
+    main .schedule ul li {
+      margin-bottom: 10px;
+      padding: 10px;
+      transition: 0.3s;
+    }
+
+    main .schedule ul li:nth-child(even) {
+      background-color: rgb(239 27 36 / 0.1);
+      border-radius: 6px;
+    }
+
+    main .schedule ul li:hover {
+      transform: scale(1.02);
+      color: #ff4d4d;
+    }
+
+    main .schedule ul li b {
+      color: #ef1b24;
+    }
+
+    main .gallery {
+      text-align: center;
+    }
+
+    main .gallery h3 {
+      text-align: left;
+      margin-bottom: 30px;
+      border-left: 6px solid #ef1b24;
+      padding-left: 15px;
+    }
+
+    main .gallery .video-item {
+      display: inline-block;
+      width: 23%;
+      margin: 1%;
+      background-color: #141414;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #4a1014;
+      text-align: left;
+      transition: 0.3s;
+    }
+
+    main .gallery .video-item:hover {
+      box-shadow: 0 10px 20px rgb(239 27 36 / 0.3);
+      transform: translateY(-5px);
+      cursor: pointer;
+    }
+
+    main .gallery:has(.video-item:hover) .video-item:not(:hover) {
+      opacity: 0.5;
+      filter: grayscale(80%);
+    }
+
+    main .gallery .video-item img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+    }
+
+    main .gallery .video-item .video-info {
+      padding: 15px;
+    }
+
+    main .gallery .video-item .video-info h4 {
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    main .gallery .video-item .video-info p {
+      font-size: 11px;
+      color: #b0b0b0;
+    }
+
+    .chat-btn {
+      position: fixed;
+      bottom: 35px;
+      right: 35px;
+      width: 70px;
+      height: 70px;
+      background-color: #ef1b24;
+      color: white;
+      border-radius: 50%;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 32px;
+      text-align: center;
+      line-height: 70px;
+      box-shadow: 0 15px 30px rgb(0 0 0 / 0.4);
+      transition: 0.3s;
+    }
+
+    .chat-btn:hover {
+      background-color: #b91c1c;
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Promo Banner -->
+  <div class="top-banner">
+    🔴 LIVE STREAM & KONTEN BARU! SUBSCRIBE DAN GABUNG KE HYPE SQUAD.
+  </div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <a href="#" class="nav-logo">ISHOWSPEED</a>
+    <ul class="nav-menu">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Videos</a></li>
+      <li><a href="#">About</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- About Section -->
+    <section class="bio">
+      <img src="ishowspee/ishowspeed.jpg.jpeg" alt="IShowSpeed di Chinatown, Singapura" class="bio-img">
+      <h2>Welcome to the Speed Show!</h2>
+      <p>Yo, what's up! IShowSpeed dikenal dengan live stream penuh energi, reaksi spontan, gaming, dan hiburan.
+        Dari momen seru saat main game sampai obrolan langsung dengan penonton, selalu ada kejutan di setiap stream.
+        Halaman ini merangkum berbagai konten dan highlight seru dari dunia IShowSpeed.</p>
+      <p>Ikuti keseruan gaming, sepak bola, musik, dan momen viral lainnya. Subscribe dan aktifkan notifikasi agar
+        tidak ketinggalan konten berikutnya!</p>
+    </section>
+
+    <!-- Profile Status -->
+    <section class="card-container">
+      <figure class="profile-wrapper">
+        <span class="badge">● LIVE NOW</span>
+        <img src="ishowspee/livespeed.jpg" alt="IShowSpeed di Chinatown, Singapura">
+      </figure>
+    </section>
+
+    <!-- Weekly Schedule -->
+    <section class="schedule">
+      <h3>🔥 Konten Andalan</h3>
+      <ul>
+        <li><b>Gaming</b> — live stream game penuh aksi</li>
+        <li><b>IRL</b> — reaksi spontan dan petualangan seru</li>
+        <li><b>Sepak Bola</b> — momen dan fan reaction bola</li>
+        <li><b>Musik & Hiburan</b> — penampilan dan konten viral</li>
+      </ul>
+    </section>
+
+    <!-- Highlights Gallery -->
+    <section class="gallery">
+      <h3>Highlight IShowSpeed</h3>
+
+      <figure class="video-item">
+        <img src="ishowspee/mymama.jpg">
+        <figcaption class="video-info">
+          <h4>Momen Gaming Paling Hype!</h4>
+          <p>Highlight live stream • Gaming</p>
+        </figcaption>
+      </figure>
+
+      <figure class="video-item">
+        <img src="ishowspee/reacshow.jpg" alt="Potret IShowSpeed">
+        <figcaption class="video-info">
+          <h4>Reaksi Paling Tidak Terduga</h4>
+          <p>Highlight live stream • Reaksi</p>
+        </figcaption>
+      </figure>
+
+      <figure class="video-item">
+        <img src="ishowspee/efootballspeed.jpg" alt="IShowSpeed saat menonton pertandingan sepak bola">
+        <figcaption class="video-info">
+          <h4>Football Fan Mode: ON!</h4>
+          <p>Highlight • Sepak bola</p>
+        </figcaption>
+      </figure>
+
+      <figure class="video-item">
+        <img src="ishowspee/chaosisp.jpg">
+        <figcaption class="video-info">
+          <h4>Ketika Stream Berubah Jadi Chaos</h4>
+          <p>Highlight live stream • Hiburan</p>
+        </figcaption>
+      </figure>
+    </section>
+  </main>
+
+  <!-- Chat Button -->
+  <a href="https://www.youtube.com/@IShowSpeed" class="chat-btn" title="Gabung Hype Squad">🔥</a>
+
+</body>
+
+</html>
